@@ -36,15 +36,48 @@ Set up observability with OpenTelemetry
 Enable NullAway with JSpecify annotations
 ```
 
-## Installation
+## Install
 
-Clone the skill into your Claude Code skills directory:
+This skill uses the open [Agent Skills](https://agentskills.io/specification) format (a folder with `SKILL.md`), which all major coding agents read. They just look in different folders.
+
+### One command, any agent (recommended)
+
+[`npx skills`](https://github.com/vercel-labs/skills) (Node 22.20+) detects the agents you have installed and links one copy into each agent's folder:
 
 ```bash
-git clone https://github.com/adityamparikh/spring-boot-skill.git ~/.claude/skills/spring-boot
+npx skills add adityamparikh/spring-boot-skill -g
 ```
 
-Claude Code will pick up the skill on the next session.
+Drop `-g` to install into the current project only. Use `-a claude-code -a codex …` to choose agents, and `npx skills update` to pull new versions.
+
+### Manual install with git
+
+Codex, GitHub Copilot (CLI and cloud agent), Cursor, Gemini CLI, Junie, OpenCode, Goose, Amp, Cline, Roo Code and Devin Desktop read the shared `~/.agents/skills/` folder:
+
+```bash
+git clone https://github.com/adityamparikh/spring-boot-skill ~/.agents/skills/spring-boot
+```
+
+Claude Code and Kiro don't read `~/.agents/skills/`, so link the same copy into their folders:
+
+```bash
+mkdir -p ~/.claude/skills && ln -s ~/.agents/skills/spring-boot ~/.claude/skills/spring-boot
+```
+
+```bash
+mkdir -p ~/.kiro/skills && ln -s ~/.agents/skills/spring-boot ~/.kiro/skills/spring-boot
+```
+
+For a single project, clone into the project's `.agents/skills/spring-boot` folder (or `.claude/skills/spring-boot` for Claude Code). Update with `git -C ~/.agents/skills/spring-boot pull`. Keep the folder named `spring-boot`: VS Code Copilot, Cursor, Kiro, Cline and Roo Code require it to match the skill's `name`.
+
+### Claude Code plugin
+
+```text
+/plugin marketplace add adityamparikh/spring-boot-skill
+/plugin install spring-boot@spring-boot
+```
+
+Installed as a plugin, the skill is namespaced as `/spring-boot:spring-boot`.
 
 ## License
 

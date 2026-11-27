@@ -1,0 +1,20 @@
+{
+  "name": "spring-boot",
+  "owner": {
+    "name": "Aditya Parikh",
+    "url": "https://github.com/adityamparikh"
+  },
+  "metadata": {
+    "description": "Claude Code skill for Spring Boot development guidance including observability and NullAway setup"
+  },
+  "plugins": [
+    {
+      "name": "spring-boot",
+      "source": "./",
+      "description": "Claude Code skill for Spring Boot development guidance including observability and NullAway setup",
+      "homepage": "https://github.com/adityamparikh/spring-boot-skill",
+      "repository": "https://github.com/adityamparikh/spring-boot-skill",
+      "license": "Apache-2.0"
+    }
+  ]
+}
